@@ -80,7 +80,11 @@ include "funciones.php";
 
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
-    $contenido = leer_fichero("ficheroRegistro.txt");
+    ##CORREGIR
+    #poner para 4 jugadores, no solo 1.
+    #quitar las últimas ## que salen al generar el fichero.
+
+    $contenido = leer_fichero("ficheroreg.txt");
     #var_dump($contenido);
     $array = explode("##", $contenido);
     #var_dump($array);
@@ -90,6 +94,13 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     $paridad=$_POST['paridad'];
     $mitad=$_POST['mitad'];
     $color=$_POST['color'];
+
+    // $dni = $_POST['dni']; #poner??????
+    // foreach ($jugadores as $j) {
+    //     if ($j[0] == $dni) {
+    //         $jugador = $j;
+    //     }    
+    // }
 
     $numerosTexto = implode(",", $numeros); #pasamos los numeros a texto
 

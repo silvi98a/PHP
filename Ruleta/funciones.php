@@ -13,10 +13,10 @@ function generarFichero($dni, $nombre, $array_apuesta, $saldo)
     $archivo = fopen("fichero_apuesta.txt", "a"); // "a" -> para añadir al final
 
     // 2. preparamos el visualizado
-    $visualizadoLineaApuestas = "";              // inicializar ANTES del bucle
+    $visualizadoLineaApuestas = "";// inicializar ANTES del bucle
 
     for ($i = 0; $i < count($array_apuesta); $i++) {
-        $visualizadoLineaApuestas .= $array_apuesta[$i] . "$";   // .= acumula
+        $visualizadoLineaApuestas .= $array_apuesta[$i] . "$"; // .= acumula
     }
 
     $visualizadoLineaGeneral = $dni . "##" . $nombre . "##" . $visualizadoLineaApuestas . "##" . $saldo . "##";
