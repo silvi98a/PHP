@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alta Empleado</title>
+</head>
+<body>
+    <form action="anadir_emp.php" method="post">
+
+        <p>
+            <label for="DNI">Escribe el dni</label>
+            <input type="text" id="DNI" name="dni">
+        </p>
+
+        <p>
+            <label for="Nombre">Nombre</label>
+            <input type="text" id="Nombre" name="nombre">
+        </p>
+
+        <p>
+            <label for="apellido1">Primer apellido</label>
+            <input type="text" id="apellido1" name="ape1">
+        </p>
+
+        <p>
+            <label for="apellido2">Segundo apellido</label>
+            <input type="text" id="apellido2" name="ape2">
+        </p>
+
+        <p>
+            <label for="fechaNac">Fecha Nacimiento</label>
+            <input type="date" id="fechaNac" name="fecha_nac">
+        </p>
+
+        <p>
+            <label for="Salario">Salario</label>
+            <input type="number" id="Salario" name="salario">
+        </p>
+
+        <input type="submit" value="Enviar">
+        <input type="reset" value="Borrar">
+    </form>
+</body>
+</html>

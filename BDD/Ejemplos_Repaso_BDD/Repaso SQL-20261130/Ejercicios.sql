@@ -13,36 +13,125 @@ SELECT first_name, TIMESTAMPDIFF(MONTH, hire_date, CURDATE()) AS MESES
 FROM employees
 WHERE department_id = 10;
 
-
-
 4. Mostrar los nombres de los empleados y el número de días que llevan trabajando para la empresa,
 cuyo salario sea mayor de 2.000$.
+SELECT first_name, DATEDIFF(CURDATE(), hire_date)
+FROM employees
+WHERE salary > 2000;
+
 5. Mostrar el nombre del empleado y la posición en la que aparece la primera letra “E” en dicho nombre, para aquellos empleados cuya comisión sea nula.
+SELECT first_name, INSTR(first_name, 'E')
+FROM employees
+WHERE commission_pct IS NULL;
+
 6. Mostrar el nombre del empleado y su fecha de alta en la empresa con formato Día (nombre del día)
 / Mes (nombre del mes) / YYYY (cuatro dígitos del año) que desempeñen el trabajo de “IT_PROG”.
+SELECT first_name, DATE_FORMAT(hire_date, '%W / %M / %Y')
+FROM employees
+WHERE job_id = 'IT_PROG';
+
 7. Mostrar el nombre del empleado y el número de su departamento. Si es el 10 debe aparecer el literal “Contabilidad”, si es el 20 “Investigación”, si es el 30 “Ventas” y si es el 40 “Operaciones”.
+SELECT first_name,
+       CASE department_id
+            WHEN 10 THEN 'Contabilidad'
+            WHEN 20 THEN 'Investigación'
+            WHEN 30 THEN 'Ventas'
+            WHEN 40 THEN 'Operaciones'
+            ELSE department_id
+       END
+FROM employees;
+
 8. Mostrar el nombre del empleado y una columna que contenga el salario multiplicado por la comisión
 cuya cabecera sea “Bono”, si el empleado no tiene comisión asignarle 0 en la columna ‘Bono’.
+SELECT first_name, IFNULL(salary * commission_pct, 0) AS Bono
+FROM employees;
+
 9. Mostrar el salario medio de aquellos empleados cuyo trabajo sea el de “IT_PROG”.
+SELECT AVG(salary)
+FROM employees
+WHERE job_id = 'IT_PROG';
+
 10. Encontrar, entre los empleados, el salario más alto, el más bajo y la diferencia entre ambos.
+SELECT MAX(salary), MIN(salary), MAX(salary) - MIN(salary)
+FROM employees;
+
 11. Hallar el número de trabajos distintos que existen en el departamento 30.
+SELECT COUNT(DISTINCT job_id)
+FROM employees
+WHERE department_id = 30;
+
 12. Encontrar que departamentos tienen al menos dos trabajos distintos.
+SELECT department_id
+FROM employees
+GROUP BY department_id
+HAVING COUNT(DISTINCT job_id) >= 2;
+
 13. Encontrar el número de trabajos diferentes, que se desempeñan en el departamento 30, para aquellos empleados cuyo salario se comprende entre 1.000 y 7.800$.
+SELECT COUNT(DISTINCT job_id)
+FROM employees
+WHERE department_id = 30
+  AND salary BETWEEN 1000 AND 7800;
+  
+
 14. Contar el número de personas que realizan un trabajo determinado, dentro de cada departamento.
+SELECT department_id, job_id, COUNT(*)
+FROM employees
+GROUP BY department_id, job_id;
+
 15. Mostrar el nombre de los empleados, número y nombre de departamento, número y los tres primeros caracteres de la localidad donde se encuentra el departamento, para aquellos empleados que
 trabajen en el departamento 20 o que sea vendedor (que su trabajo comience por ‘SA’).
+SELECT e.first_name, d.department_id, d.department_name,
+       l.location_id, SUBSTR(l.city, 1, 3)
+FROM employees e, departments d, locations l
+WHERE e.department_id = d.department_id
+  AND d.location_id = l.location_id
+  AND (d.department_id = 20 OR e.job_id LIKE 'SA%');
+  
 16. Mostrar el nombre del empleado, identificador de trabajo, el nombre y código del departamento en el
 que trabaja.
+SELECT e.first_name, e.job_id, d.department_name, d.department_id
+FROM employees e, departments d
+WHERE e.department_id = d.department_id;
+
 17. En la consulta anterior existen departamentos que no tienen empleados. Mostrar también esta información.
 18. Nombre completo del empleado que más gana.
+SELECT CONCAT(first_name, ' ', last_name)
+FROM employees
+WHERE salary = (SELECT MAX(salary) FROM employees);
+
 19. Mostrar el nombre, el trabajo y el salario de todos los empleados que tienen un salario superior al
 salario más bajo del departamento 30. Ordenar la recuperación por orden descendente de salarios.
+SELECT first_name, job_id, salary
+FROM employees
+WHERE salary > (SELECT MIN(salary) FROM employees WHERE department_id = 30)
+ORDER BY salary DESC;
+
 20. Encontrar quienes son los trabajadores que tienen por jefe a ‘King’.
+SELECT first_name
+FROM employees
+WHERE manager_id IN (SELECT employee_id FROM employees WHERE last_name = 'King');
+
 21. Nombre del día de la semana en el que más empleados entraron a la empresa.
+SELECT DAYNAME(hire_date)
+FROM employees
+GROUP BY DAYNAME(hire_date)
+ORDER BY COUNT(*) DESC
+LIMIT 1;
+
 22. Encontrar el nombre, trabajo, salario y fecha de alta de aquellos empleados que cobren más que
 cualquier vendedor (job_id ‘SA…’). Ordenar la salida por orden descendente de salarios.
+SELECT first_name, job_id, salary, hire_date
+FROM employees
+WHERE salary > ALL (SELECT salary FROM employees WHERE job_id LIKE 'SA%')
+ORDER BY salary DESC;
+
 23. Encontrar el nombre, departamento, salario y trabajo de aquellos empleados que trabajan en el
 mismo departamento que ‘Irene’, y cuyo salario es menor a la media de los salarios del departamento 10.
+SELECT first_name, department_id, salary, job_id
+FROM employees
+WHERE department_id IN (SELECT department_id FROM employees WHERE first_name = 'Irene')
+  AND salary < (SELECT AVG(salary) FROM employees WHERE department_id = 10);
+  
 24. Mostrar el nombre del empleado y la localidad donde trabaja, para los que tengan comisión o que
 trabajen en el mismo departamento que ‘Irene’.
 
